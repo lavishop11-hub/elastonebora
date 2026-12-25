@@ -60,7 +60,7 @@ module.exports = async (req, res) => {
 
       const buffer = Buffer.from(match[2], 'base64');
 
-      if (!buffer.length || buffer.length > 700 * 1024) {
+if (!buffer.length || buffer.length > 2 * 1024 * 1024) {
         throw new Error('file_too_large');
       }
 
