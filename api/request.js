@@ -118,6 +118,7 @@ module.exports = async (req, res) => {
     return res.status(201).json({ ok: true });
 
   } catch (error) {
+    console.error('REQUEST_ERROR:', error);
     if (uploaded.length) {
       await fetch(
         `${base}/storage/v1/object/product-photos`,
