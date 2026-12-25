@@ -132,7 +132,7 @@ module.exports = async (req, res) => {
         }
       ).catch(() => {});
     }
-
-    return res.status(400).json({ error: 'request_failed' });
+return res.status(400).json({ error: error.message || 'request_failed' });
+    
   }
 };
