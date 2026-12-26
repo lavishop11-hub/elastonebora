@@ -80,9 +80,11 @@ if (!buffer.length || buffer.length > 2 * 1024 * 1024) {
         }
       );
 
-      if (!upload.ok) {
-        throw new Error('upload_failed');
-      }
+ if (!upload.ok) {
+  const uploadError = await upload.text();
+  console.error('SUPABASE STORAGE UPLOAD ERROR:', upload.status, uploadError);
+  throw new Error('upload_failed');
+}    
 
       uploaded.push(path);
     }
