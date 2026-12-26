@@ -72,7 +72,7 @@ if (!buffer.length || buffer.length > 2 * 1024 * 1024) {
           method: 'POST',
           headers: {
             apikey: key,
-        Authorization: `Bearer ${key}`,
+      
             'Content-Type': photo.type,
             'x-upsert': 'false'
           },
