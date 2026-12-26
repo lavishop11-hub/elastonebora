@@ -111,9 +111,11 @@ if (!buffer.length || buffer.length > 2 * 1024 * 1024) {
       }
     );
 
-    if (!insert.ok) {
-      throw new Error('database');
-    }
+   if (!insert.ok) {
+  const details = await insert.text();
+  console.error('SUPABASE INSERT ERROR:', insert.status, details);
+  throw new Error(`database_${insert.status}`);
+}
 
     return res.status(201).json({ ok: true });
 
